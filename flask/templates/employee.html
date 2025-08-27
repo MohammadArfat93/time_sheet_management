@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #cce7ff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .dashboard-container {
+            width: 90%;
+            max-width: 1200px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .timesheet-form input, .timesheet-form button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        .logout-btn {
+            display: block;
+            margin: 20px auto;
+            width: 100px;
+            text-align: center;
+            background: red;
+            padding: 10px;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="dashboard-container">
+        <h1>Welcome, {{ user.name }}</h1>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+        <div class="grid-container">
+            <div class="card">
+                <h2>Timesheet Entry</h2>
+                <form class="timesheet-form" action="/submit_timesheet" method="POST">
+                    <input type="text" name="project" placeholder="Project Name" required>
+                    <input type="date" name="start_date" required>
+                    <input type="date" name="end_date" >
+                    <input type="number" name="hours_worked" placeholder="Hours Worked" required>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Performance Overview</h2>
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+        <div class="card table-container">
+            <h2>Timesheet Summary</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Project</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Hours Worked</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in timesheet_entries %}
+                    <tr>
+                        <td>{{ entry.employee_name }}</td>
+                        <td>{{ entry.project }}</td>
+                        <td>{{ entry.start_date }}</td>
+                        <td>{{ entry.end_date }}</td>
+                        <td>{{ entry.hours_worked }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Get timesheet data from Flask
+        var timesheetData = {{ timesheet_entries | tojson }};
+        
+        // Extract project names and hours worked for chart
+        var projectNames = timesheetData.map(entry => entry.project);
+        var hoursWorked = timesheetData.map(entry => entry.hours_worked);
+
+        var ctx = document.getElementById('performanceChart').getContext('2d');
+        var performanceChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: projectNames,
+                datasets: [{
+                    label: 'Hours Worked',
+                    data: hoursWorked,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

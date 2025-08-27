@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timesheet Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #2C3E50;
+            color: white;
+            padding: 0;
+            
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar ul li:hover {
+            background: #1ABC9C;
+        }
+        body { background-color: #d0e8f2; font-family: 'Arial', sans-serif; }
+        .report-container { max-width: 900px; margin: auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); }
+        .report-header { text-align: center; padding-bottom: 20px; }
+        .report-header h2 { color: #007bff; }
+        .report-section { margin-top: 20px; }
+        .summary-box { background: #e3f2fd; padding: 15px; border-radius: 8px; text-align: center; font-size: 18px; font-weight: bold; }
+        .table th, .table td { text-align: center; vertical-align: middle; }
+        .footer { text-align: center; padding: 15px; font-size: 14px; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Manager Dashboard</h2>
+        <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/employee_timesheet">Employee Timesheets</a></li>
+            <li><a href="/add_employee">Add Employee</a></li>
+            <li><a href="{{ url_for('project') }}">Projects</a></li>
+            <li><a href="/report">Reports</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+         
+        </ul>
+    </div>
+    <div class="report-container">
+        <div class="report-header">
+            <h2>Timesheet Report</h2>
+            <p>Employee work hours and project details</p>
+        </div>
+
+        <div class="report-section">
+            <h4>Work Summary</h4>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="summary-box">Total Employees: <span class="text-primary">{{ total_employees }}</span></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="summary-box">Total Hours Worked: <span class="text-success">{{ total_hours }}</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h4>Timesheet Overview</h4>
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Employee</th>
+                        <th>Project</th>
+                        <th>Date</th>
+                        <th>Hours Worked</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in timesheet_data %}
+                    <tr>
+                        <td>{{ entry.employee_name }}</td>
+                        <td>{{ entry.project }}</td>
+                        <td>{{ entry.start_date }}</td>
+                        <td>{{ entry.hours_worked }}</td>
+                        <td>"Completed"</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Project Management System | Report Generated on {{ report_date }}</p>
+        </div>
+    </div>
+</body>
+</html>

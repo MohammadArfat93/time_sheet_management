@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-color: #f4f4f4;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #2C3E50;
+            color: white;
+            padding: 0;
+            
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+            
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar ul li:hover {
+            background: #1ABC9C;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        header h1 {
+            background: #1ABC9C;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 200px;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            background: #1ABC9C;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Manager Dashboard</h2>
+        <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/employee_timesheet">Employee Timesheets</a></li>
+            <li><a href="/add_employee">Add Employee</a></li>
+            <li><a href="{{ url_for('project') }}">Projects</a></li>
+            <li><a href="/report">Reports</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+         
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>Welcome, Manager</h1>
+        </header>
+
+        <section class="dashboard">
+            <div class="card" onclick="window.location.href='/employee_timesheet';" style="cursor: pointer;">
+                
+                <h3>Employee Timesheets</h3>
+                <p>View and approve employee work hours.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/add_employee';" style="cursor: pointer;">
+                <h3>Add Employee</h3>
+                <p>Add new employees to the system.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='{{ url_for('project') }}';" style="cursor: pointer;">
+                <h3>Projects</h3>
+                <p>Manage ongoing projects and tasks.</p>
+            </div>
+
+            <div class="card" onclick="window.location.href='/report';" style="cursor: pointer;">
+                <h3>Reports</h3>
+                <p>Generate detailed work reports.</p>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>

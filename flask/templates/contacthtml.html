@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Timesheet Management</title>
+    <link >
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff; /* Light, calming background */
+        }
+        
+        header {
+            background-color: #0099ff; /* A modern blue */
+            color: white;
+            padding: 40px 0;
+        }
+        
+        nav {
+            text-align: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: #2980b9;
+            border-radius: 5px;
+        }
+        
+        .contact-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .contact-content {
+            width: 45%;
+            text-align: left;
+        }
+        
+        .contact-content h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .contact-content p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 15px;
+        }
+        
+        .contact-form {
+            width: 100%;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: calc(100% - 22px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .contact-form button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .contact-form button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* .map-container {
+            width: 45%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+        } */
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#">Timesheet Management</a> 
+            <a href="#">About</a>
+            <a href="#">Features</a>
+            <a href="#" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <section class="contact-container">
+        <div class="contact-content">
+            <h1>Contact  Us </h1>
+            <p>We're here to help! Reach out to us with any questions or feedback.</p>
+
+            <div class="contact-info">
+                <div class="info-item">
+                    <img src="ph.png" alt="Phone" class="info-icon">
+                    <p><strong>Phone:</strong> <a href="tel:+919876543210">+91 123-456-789-0</a></p>
+                </div>
+                <div class="info-item">
+                    <img src="em.png" alt="Email" class="info-icon">
+                    <p><strong>Email:</strong> <a href="mailto:support@timesheetmanagement.com">InfoGuru@timesheetmanagement.com</a></p>
+                </div>
+                <div class="info-item">
+                    <img src="lo.png" alt="Location" class="info-icon">
+                    <p><strong>Location:</strong> Pune, Maharashtra, India</p>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="post">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <!-- <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m9!1m2!1s1274415000!2m7!1d73.856743!2d18.520430!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c23f11900001%3A0x1000000000000001!2sPune%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sus!4v1701388800000!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div> -->
+    </section>
+</body>
+</html>

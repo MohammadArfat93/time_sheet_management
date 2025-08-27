@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Timesheet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2C3E50;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn {
+            padding: 10px;
+            text-align: center;
+            background-color: #1ABC9C;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #16A085;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Edit Timesheet Entry</h2>
+
+    <form action="{{ url_for('edit_timesheet', id=entry.id) }}" method="POST">
+        <label>Project</label>
+        <input type="text" name="project" value="{{ entry.project }}" required>
+
+        <label>Start Date</label>
+        <input type="date" name="start_date" value="{{ entry.start_date }}" required>
+
+        <label>End Date</label>
+        <input type="date" name="end_date" value="{{ entry.end_date }}" required>
+
+        <label>Hours Worked</label>
+        <input type="number" name="hours_worked" value="{{ entry.hours_worked }}" required>
+
+        <button type="submit" class="btn">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
